@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>卡士乳业 — 每一滴都是自然馈赠</title>
+<style>
+:root {
+  --cream: #FFF8F0;
+  --gold: #C8963E;
+  --dark: #2C2416;
+  --green: #5B8C5A;
+  --white: #FFFFFF;
+  --milk: #FEF9F3;
+  --card: #FFFFFF;
+  --text: #4A3728;
+  --sub: #8B7355;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Serif SC', 'STSong', serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 480px; margin: 0 auto; }
+
+/* ── Hero ── */
+.hero {
+  position: relative; height: 100vh; min-height: 600px; max-height: 800px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; overflow: hidden;
+  background: linear-gradient(180deg, #FFF8EC 0%, #F5ECD7 40%, #E8DCC8 100%);
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; left: -20%; width: 140%; height: 140%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(200,150,62,.15) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(91,140,90,.1) 0%, transparent 50%);
+  animation: heroPulse 8s ease-in-out infinite;
+}
+@keyframes heroPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.hero-content { position: relative; z-index: 2; padding: 0 24px; }
+.hero-logo {
+  width: 80px; height: 80px; border-radius: 50%; background: var(--white);
+  box-shadow: 0 8px 32px rgba(0,0,0,.08); margin: 0 auto 24px;
+  display: flex; align-items: center; justify-content: center; font-size: 40px;
+}
+.hero h1 { font-size: 36px; font-weight: 900; letter-spacing: 2px; color: var(--dark); margin-bottom: 8px; }
+.hero h2 { font-size: 18px; font-weight: 400; color: var(--sub); letter-spacing: 4px; margin-bottom: 12px; }
+.hero .tagline {
+  font-size: 15px; color: var(--gold); letter-spacing: 6px; margin-bottom: 36px;
+}
+.hero .scroll-hint {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  animation: bounce 2s ease-in-out infinite;
+}
+.hero .scroll-hint span { font-size: 12px; color: var(--sub); letter-spacing: 2px; }
+.hero .scroll-hint .arrow { width: 24px; height: 24px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: rotate(45deg); }
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ── Section Common ── */
+.section { padding: 60px 24px; }
+.section-title {
+  text-align: center; font-size: 26px; font-weight: 800; color: var(--dark);
+  margin-bottom: 8px; letter-spacing: 2px;
+}
+.section-sub { text-align: center; font-size: 14px; color: var(--sub); margin-bottom: 40px; letter-spacing: 1px; }
+
+/* ── Products ── */
+.products { background: var(--white); }
+.product-grid { display: flex; flex-direction: column; gap: 20px; }
+.product-card {
+  display: flex; gap: 16px; padding: 20px; background: var(--milk);
+  border-radius: 16px; transition: transform .3s, box-shadow .3s;
+}
+.product-card:active { transform: scale(.98); }
+.product-icon {
+  width: 72px; height: 72px; min-width: 72px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center; font-size: 36px;
+}
+.product-icon.yogurt { background: linear-gradient(135deg, #FFF0E0, #FFE4C4); }
+.product-icon.milk { background: linear-gradient(135deg, #E8F4FD, #D0E8F8); }
+.product-icon.cheese { background: linear-gradient(135deg, #FFF8DC, #F5E6C8); }
+.product-icon.cream { background: linear-gradient(135deg, #FDE8E8, #FCD5D5); }
+.product-info h3 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.product-info p { font-size: 13px; color: var(--sub); line-height: 1.6; }
+.product-tag {
+  display: inline-block; padding: 2px 10px; border-radius: 20px;
+  font-size: 11px; margin-top: 6px; letter-spacing: 1px;
+}
+.tag-hot { background: #FFF0E0; color: #C8963E; }
+.tag-new { background: #E8F5E9; color: #5B8C5A; }
+.tag-premium { background: #F3E5F5; color: #7B5B8C; }
+
+/* ── Features ── */
+.features { background: var(--cream); }
+.feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.feature-card {
+  text-align: center; padding: 24px 12px; background: var(--white);
+  border-radius: 16px; transition: transform .3s;
+}
+.feature-card:active { transform: scale(.96); }
+.feature-icon { font-size: 36px; margin-bottom: 10px; }
+.feature-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.feature-card p { font-size: 12px; color: var(--sub); }
+
+/* ── Story ── */
+.story { background: var(--white); }
+.story-content { font-size: 15px; color: var(--text); line-height: 2; }
+.story-content .highlight { color: var(--gold); font-weight: 700; }
+.stats { display: flex; justify-content: space-around; margin-top: 32px; text-align: center; }
+.stat h3 { font-size: 32px; font-weight: 900; color: var(--gold); }
+.stat p { font-size: 12px; color: var(--sub); margin-top: 4px; letter-spacing: 1px; }
+
+/* ── Footer ── */
+.footer {
+  background: var(--dark); color: rgba(255,255,255,.7); text-align: center;
+  padding: 40px 24px;
+}
+.footer h3 { color: var(--white); font-size: 20px; letter-spacing: 2px; margin-bottom: 16px; }
+.footer .contact-info { font-size: 13px; line-height: 2; margin-bottom: 20px; }
+.footer .contact-info span { display: block; }
+.footer .qr-row { display: flex; justify-content: center; gap: 32px; margin: 20px 0; }
+.footer .qr-item { text-align: center; }
+.footer .qr-box {
+  width: 80px; height: 80px; background: var(--white); border-radius: 12px;
+  margin: 0 auto 8px; display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.footer .qr-item p { font-size: 11px; }
+.footer .copyright { font-size: 11px; margin-top: 24px; opacity: .5; letter-spacing: 1px; }
+
+/* ── Animations ── */
+.fade-in {
+  opacity: 0; transform: translateY(20px);
+  transition: opacity .6s ease-out, transform .6s ease-out;
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ── CTA Button ── */
+.btn {
+  display: inline-block; padding: 14px 40px; border-radius: 30px;
+  font-size: 15px; font-weight: 700; letter-spacing: 2px;
+  text-decoration: none; transition: all .3s;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), #D4A84B);
+  color: #fff; box-shadow: 0 4px 16px rgba(200,150,62,.3);
+}
+.btn-primary:active { transform: scale(.96); box-shadow: 0 2px 8px rgba(200,150,62,.2); }
+
+/* ── Divider ── */
+.divider {
+  width: 40px; height: 3px; background: var(--gold); margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+@media (min-width: 481px) {
+  .product-grid { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- ══════════ Hero ══════════ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-logo">🥛</div>
+    <h1>卡士乳业</h1>
+    <h2>CLASSYKISS</h2>
+    <p class="tagline">每一滴都是自然馈赠</p>
+    <a href="#products" class="btn btn-primary">探索产品</a>
+  </div>
+  <div class="scroll-hint">
+    <span>向下滑动</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ══════════ Products ══════════ -->
+<section class="section products" id="products">
+  <h2 class="section-title">明星产品</h2>
+  <p class="section-sub">甄选全球优质奶源 · 欧盟标准工艺</p>
+  <div class="divider"></div>
+  <br>
+
+  <div class="product-grid">
+    <div class="product-card fade-in">
+      <div class="product-icon yogurt">🍶</div>
+      <div class="product-info">
+        <h3>卡士活菌酸奶</h3>
+        <p>精选优质益生菌群，72小时慢发酵，口感丝滑细腻，每日鲜活直达</p>
+        <span class="product-tag tag-hot">热销爆款</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-in">
+      <div class="product-icon milk">🥛</div>
+      <div class="product-info">
+        <h3>卡士鲜牛奶</h3>
+        <p>源自天然牧场，100%生牛乳，巴氏杀菌保留营养，72小时极速冷链</p>
+        <span class="product-tag tag-premium">高端系列</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-in">
+      <div class="product-icon cheese">🧀</div>
+      <div class="product-info">
+        <h3>卡士芝士酪乳</h3>
+        <p>进口丹麦菌种发酵，浓郁芝士风味与酸奶完美融合，营养与美味的双重享受</p>
+        <span class="product-tag tag-new">新品上市</span>
+      </div>
+    </div>
+
+    <div class="product-card fade-in">
+      <div class="product-icon cream">🍦</div>
+      <div class="product-info">
+        <h3>卡士奶油系列</h3>
+        <p>新西兰进口稀奶油，打发率高、稳定性强，烘焙与餐饮专业之选</p>
+        <span class="product-tag tag-premium">餐饮专用</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ Features ══════════ -->
+<section class="section features">
+  <h2 class="section-title">品牌优势</h2>
+  <p class="section-sub">二十余年专注高品质乳制品</p>
+  <div class="divider"></div>
+  <br>
+
+  <div class="feature-grid">
+    <div class="feature-card fade-in">
+      <div class="feature-icon">🌿</div>
+      <h4>天然牧场</h4>
+      <p>北纬47°黄金奶源带<br>自有GAP认证牧场</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">🔬</div>
+      <h4>欧盟工艺</h4>
+      <p>德国GEA全自动产线<br>ISO 22000认证</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">🚛</div>
+      <h4>冷链直达</h4>
+      <p>全程2-6°C冷链运输<br>72小时从牧场到餐桌</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">✅</div>
+      <h4>零添加承诺</h4>
+      <p>0防腐剂 0人工色素<br>0工业明胶</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">🏆</div>
+      <h4>品质认证</h4>
+      <p>中国有机产品认证<br>欧盟有机认证</p>
+    </div>
+    <div class="feature-card fade-in">
+      <div class="feature-icon">🤝</div>
+      <h4>合作伙伴</h4>
+      <p>山姆/盒马/ole'等<br>高端商超战略合作</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ Story ══════════ -->
+<section class="section story">
+  <h2 class="section-title">品牌故事</h2>
+  <p class="section-sub">从初心到匠心</p>
+  <div class="divider"></div>
+  <br>
+
+  <div class="story-content fade-in">
+    <p>1999年，<span class="highlight">卡士乳业</span>在深圳创立。创始人怀揣一个简单的信念——<span class="highlight">让中国人喝到世界级的好酸奶</span>。</p>
+    <br>
+    <p>二十余年来，卡士坚持使用<span class="highlight">进口优质菌种</span>与<span class="highlight">天然牧场奶源</span>，引进德国GEA全自动生产线，以欧盟标准严格把控每一道工序。</p>
+    <br>
+    <p>卡士不只是一杯酸奶，更是一种<span class="highlight">对品质生活的追求</span>。从奶源甄选到冷链配送，每一步都倾注匠心，只为将最新鲜的自然馈赠送到消费者手中。</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><h3>27</h3><p>年专注乳品</p></div>
+    <div class="stat"><h3>50+</h3><p>城市覆盖</p></div>
+    <div class="stat"><h3>10000+</h3><p>零售终端</p></div>
+    <div class="stat"><h3>5000万+</h3><p>年服务家庭</p></div>
+  </div>
+</section>
+
+<!-- ══════════ Footer ══════════ -->
+<footer class="footer">
+  <h3>卡士乳业</h3>
+  <p style="font-size:13px;opacity:.7;letter-spacing:2px;margin-bottom:16px;">CLASSYKISS DAIRY</p>
+
+  <div class="contact-info">
+    <span>📞 客服热线：400-888-XXXX</span>
+    <span>🌐 官网：www.classykiss.cn</span>
+    <span>📍 深圳市光明区卡士工业园</span>
+  </div>
+
+  <div class="qr-row">
+    <div class="qr-item">
+      <div class="qr-box">📱</div>
+      <p>官方公众号</p>
+    </div>
+    <div class="qr-item">
+      <div class="qr-box">🛒</div>
+      <p>官方商城</p>
+    </div>
+  </div>
+
+  <p class="copyright">© 2026 ClassyKiss Dairy (Shenzhen) Co., Ltd. All Rights Reserved.</p>
+</footer>
+
+</div>
+
+<script>
+// Scroll-triggered fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
